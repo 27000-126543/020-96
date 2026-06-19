@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+  }
+}
+
+@layer components {
+  .qc-card {
+    @apply bg-white rounded-xl border border-slate-200 shadow-card;
+  }
+  .qc-card-hover {
+    @apply transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+  .qc-btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .qc-btn-primary {
+    @apply qc-btn bg-brand-700 text-white hover:bg-brand-800 active:bg-brand-900 shadow-sm;
+  }
+  .qc-btn-secondary {
+    @apply qc-btn bg-white text-brand-700 border border-brand-700/30 hover:bg-brand-50;
+  }
+  .qc-btn-ghost {
+    @apply qc-btn text-slate-600 hover:bg-slate-100;
+  }
+  .qc-input {
+    @apply w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:border-brand-500 transition;
+  }
+  .qc-input::placeholder {
+    color: #94a3b8;
+  }
+  .qc-input:focus {
+    --tw-ring-color: rgb(13 148 136 / 0.2);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  }
+  .qc-chip {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .qc-section-title {
+    @apply text-sm font-semibold text-slate-700 tracking-tight;
+  }
+  .qc-label {
+    @apply text-xs font-medium text-slate-500 uppercase tracking-wider;
+  }
+}
